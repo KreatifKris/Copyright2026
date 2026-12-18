@@ -473,7 +473,7 @@
     <p class="hint">Tonton sampai selesai, lalu klik Next ya, Ma</p>
 
     <div class="video-card">
-      <!-- GANTI src="video-mama.mp4" dengan nama file video kamu -->
+      <!-- GANTI src="lv_7313446259367496967_20261218144816.mp4" dengan nama file video kamu -->
       <video id="momVideo" controls playsinline>
         <source src="video-mama.mp4" type="video/mp4">
         Browser Mama tidak mendukung pemutar video HTML5.
