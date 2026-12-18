@@ -35,7 +35,7 @@
       position: relative;
     }
 
-    /* Kelopak bunga melayang di background */
+    /* Kelopak bunga melayang */
     .petals {
       position: fixed;
       inset: 0;
@@ -57,7 +57,7 @@
       100% { transform: translateY(115vh) rotate(360deg); opacity: 0; }
     }
 
-    /* Container tiap step */
+    /* Stage */
     .stage {
       position: relative;
       z-index: 2;
@@ -67,14 +67,14 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      animation: fadeIn 0.8s ease forwards;
+      animation: fadeIn 0.7s ease forwards;
     }
     .stage.active {
       display: flex;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -83,7 +83,7 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--accent-dark);
-      background: rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.8);
       padding: 6px 16px;
       border-radius: 999px;
       margin-bottom: 14px;
@@ -92,7 +92,7 @@
 
     h1.hero-title {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-size: clamp(1.7rem, 4vw, 2.45rem);
       color: var(--accent-dark);
       margin-bottom: 10px;
       text-shadow: 0 2px 10px rgba(200,75,107,0.12);
@@ -101,7 +101,7 @@
     .hint {
       font-size: 0.95rem;
       color: #6b4e52;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     /* STEP 2: Amplop 3D */
@@ -109,7 +109,6 @@
       perspective: 1000px;
       cursor: pointer;
     }
-
     .envelope-3d {
       position: relative;
       width: 300px;
@@ -121,16 +120,13 @@
       transition: transform 0.6s cubic-bezier(.25,.8,.25,1);
       animation: float 3.2s ease-in-out infinite;
     }
-
     .envelope-3d:hover {
       transform: rotateX(12deg) rotateY(-8deg) scale(1.04);
     }
-
     @keyframes float {
       0%, 100% { transform: translateY(0px) rotateX(6deg); }
       50% { transform: translateY(-10px) rotateX(10deg); }
     }
-
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -144,11 +140,9 @@
       transition: transform 0.7s ease;
       z-index: 3;
     }
-
     .envelope-3d.open .envelope-flap {
       transform: rotateX(180deg);
     }
-
     .envelope-pocket {
       position: absolute;
       bottom: 0;
@@ -161,7 +155,6 @@
       border-radius: 0 0 8px 8px;
       z-index: 2;
     }
-
     .wax-seal {
       position: absolute;
       top: 86px;
@@ -187,7 +180,7 @@
     /* STEP 3: Kertas Kosong */
     .blank-paper {
       width: min(92vw, 420px);
-      height: 280px;
+      height: 270px;
       background: var(--paper);
       border-radius: 10px;
       box-shadow: 0 20px 50px rgba(61,44,46,0.16);
@@ -197,7 +190,6 @@
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      position: relative;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       background-image: repeating-linear-gradient(
         to bottom,
@@ -211,10 +203,10 @@
       box-shadow: 0 26px 55px rgba(200,75,107,0.22);
     }
     .blank-paper span {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #a38679;
-      background: rgba(255,250,240,0.85);
-      padding: 6px 14px;
+      background: rgba(255,250,240,0.9);
+      padding: 8px 18px;
       border-radius: 999px;
       border: 1px dashed #d4a373;
     }
@@ -257,13 +249,14 @@
     .modal-note {
       font-size: 0.88rem;
       color: var(--accent);
-      min-height: 20px;
+      min-height: 22px;
       margin-bottom: 18px;
     }
     .btn-group {
       display: flex;
       gap: 12px;
       justify-content: center;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -293,7 +286,7 @@
       background: #e7d2d7;
     }
 
-    /* STEP 5: Gulungan Kertas (Scroll) */
+    /* STEP 5: Gulungan Kertas */
     .scroll-wrapper {
       width: 100%;
       max-width: 580px;
@@ -331,7 +324,7 @@
       line-height: 1.85;
       color: #3d2c2e;
       white-space: pre-wrap;
-      min-height: 160px;
+      min-height: 150px;
     }
     .cursor {
       display: inline-block;
@@ -348,7 +341,7 @@
     }
 
     .next-btn-container {
-      margin-top: 26px;
+      margin-top: 24px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.6s ease;
@@ -366,18 +359,42 @@
       box-shadow: 0 20px 50px rgba(158,50,79,0.18);
       width: 100%;
       max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
-    .video-card video {
+    .video-card video,
+    .video-card iframe {
       width: 100%;
       border-radius: 14px;
       background: #1a1a1a;
-      max-height: 60vh;
-      display: block;
+      display: none;
+      border: none;
+    }
+    .video-card video {
+      max-height: 62vh;
+    }
+    .video-card iframe {
+      height: 420px;
+    }
+    .video-error {
+      display: none;
+      font-size: 0.88rem;
+      color: var(--accent-dark);
+      background: #fdf2f5;
+      border: 1px dashed var(--accent);
+      padding: 12px 16px;
+      border-radius: 12px;
+      width: 100%;
+    }
+    .fallback-picker {
+      display: none;
     }
 
     /* STEP 8: Ending */
     .final-card {
-      background: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.9);
       padding: 46px 32px;
       border-radius: 28px;
       box-shadow: 0 25px 60px rgba(200,75,107,0.2);
@@ -466,18 +483,29 @@
     </div>
   </section>
 
-  <!-- STEP 7: Video -->
+  <!-- STEP 7: Video Universal (Lokal MP4 maupun YouTube/Shorts) -->
   <section class="stage" id="stage-video">
     <div class="date-badge">Special Video</div>
     <h1 class="hero-title">Video Spesial Untuk Mama</h1>
     <p class="hint">Tonton sampai selesai, lalu klik Next ya, Ma</p>
 
     <div class="video-card">
-      <!-- GANTI src="lv_7313446259367496967_20261218144816.mp4" dengan nama file video kamu -->
-      <video id="momVideo" controls playsinline>
-        <source src="lv_7313446259367496967_20261218144816.mp4" type="video/mp4">
-        Browser Mama tidak mendukung pemutar video HTML5.
-      </video>
+      <video id="momVideo" controls playsinline preload="metadata"></video>
+      <iframe
+        id="ytVideo"
+        title="Video Spesial Untuk Mama"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+
+      <div class="video-error" id="videoError">
+        Video belum terbaca. Pastikan nama file sama persis di folder yang sama dengan <b>index.html</b>, atau pilih file videonya manual lewat tombol di bawah.
+      </div>
+
+      <label class="btn btn-secondary fallback-picker" id="manualPicker">
+        Pilih File Video (.mp4)
+        <input type="file" accept="video/*" id="fileInput" hidden />
+      </label>
     </div>
 
     <div class="next-btn-container visible">
@@ -496,6 +524,13 @@
   </section>
 
   <script>
+    // =========================================================================
+    // CUKUP UBAH 1 BARIS INI SAJA:
+    // - Jika pakai file di komputer (1 folder dengan index.html): "video-mama.mp4"
+    // - Jika pakai YouTube / YouTube Shorts: paste link-nya langsung di sini
+    // =========================================================================
+    const VIDEO_SOURCE = "lv_7313446259367496967_20261218144816.mp4";
+
     // Generate kelopak bunga
     const petalsContainer = document.getElementById('petals');
     for (let i = 0; i < 18; i++) {
@@ -527,11 +562,9 @@
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'triangle';
-      // Variasi nada ringan agar terdengar natural seperti ketikan
       osc.frequency.setValueAtTime(520 + Math.random() * 180, audioCtx.currentTime);
       gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
-
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
@@ -546,8 +579,7 @@
     // Step 2: Buka amplop 3D
     function openEnvelope() {
       initAudio();
-      const env = document.getElementById('envelope3d');
-      env.classList.add('open');
+      document.getElementById('envelope3d').classList.add('open');
       setTimeout(() => {
         switchStage('stage-envelope', 'stage-blank-paper');
       }, 850);
@@ -565,6 +597,7 @@
     }
 
     // Step 5: Pilih Yes -> gulungan kertas terbuka + typewriter
+    let typingStarted = false;
     function chooseYes() {
       initAudio();
       document.getElementById('confirmModal').classList.remove('show');
@@ -575,7 +608,10 @@
       }, 200);
 
       setTimeout(() => {
-        startTyping();
+        if (!typingStarted) {
+          typingStarted = true;
+          startTyping();
+        }
       }, 1500);
     }
 
@@ -597,19 +633,72 @@
       }
     }
 
-    // Step 6 -> 7: Video
-    function goToVideo() {
-      switchStage('stage-scroll', 'stage-video');
-      const vid = document.getElementById('momVideo');
-      vid.play().catch(() => {});
+    // Helper: Deteksi ID YouTube (reguler / Shorts / youtu.be)
+    function extractYouTubeId(url) {
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return match ? match[1] : null;
     }
 
-    // Step 7 -> 8: Ending
+    // Fallback pilih file manual jika file lokal gagal dimuat
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const vid = document.getElementById('momVideo');
+      const yt = document.getElementById('ytVideo');
+      yt.style.display = 'none';
+      yt.src = '';
+      document.getElementById('videoError').style.display = 'none';
+      vid.src = URL.createObjectURL(file);
+      vid.style.display = 'block';
+      vid.load();
+      vid.play().catch(() => {});
+    });
+
+    // Step 6 -> 7: Muat & tampilkan video sesuai sumber
+    function goToVideo() {
+      switchStage('stage-scroll', 'stage-video');
+
+      const vid = document.getElementById('momVideo');
+      const yt = document.getElementById('ytVideo');
+      const errBox = document.getElementById('videoError');
+      const picker = document.getElementById('manualPicker');
+
+      errBox.style.display = 'none';
+      picker.style.display = 'none';
+
+      const ytId = extractYouTubeId(VIDEO_SOURCE);
+
+      if (ytId) {
+        // Sumber YouTube / YouTube Shorts
+        vid.style.display = 'none';
+        vid.pause();
+        yt.src = `https://www.youtube.com/embed/${ytId}?rel=0&playsinline=1`;
+        yt.style.display = 'block';
+      } else {
+        // Sumber file lokal (.mp4 / .webm / dll)
+        yt.style.display = 'none';
+        yt.src = '';
+        vid.src = VIDEO_SOURCE;
+        vid.style.display = 'block';
+
+        vid.onerror = () => {
+          errBox.style.display = 'block';
+          picker.style.display = 'inline-block';
+        };
+
+        vid.load();
+        vid.play().catch(() => {});
+      }
+    }
+
+    // Step 7 -> 8: Stop semua video lalu masuk ke ending
     function goToEnding() {
       const vid = document.getElementById('momVideo');
+      const yt = document.getElementById('ytVideo');
       vid.pause();
+      yt.src = '';
       switchStage('stage-video', 'stage-ending');
     }
   </script>
 </body>
-
+</html>
